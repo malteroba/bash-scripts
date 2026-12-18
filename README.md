@@ -7,6 +7,7 @@ This repo contains some utility scripts for daily use.
 ```.zshrc
 alias asp='sh ~/scripts/awscli-select-profile.sh'
 alias gci='sh ~/scripts/git-checkout-interactive.sh'
-alias gbdi='sh ~/scripts/git-delete-branch.sh'
+alias gbdi='sh ~/scripts/git-delete-branch-interactive.sh'
+alias gmi='sh ~/scripts/git-merge-interactive.sh'
 alias rebase='sh ~/scripts/git-rebase-mainawscli.sh'
 ```

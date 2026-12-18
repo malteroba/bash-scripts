@@ -1,10 +1,14 @@
 #!/bin/sh
 
-branches=$(git branch | cut -c 3-)
-output=""
-for branch in $branches
+git branch | while IFS= read -r line
 do
-    aheadBehind=($(git rev-list --left-right --count  origin/main...$branch))
-    output+="\n$branch;${aheadBehind[0]};|;${aheadBehind[1]}"
-done
-echo $output | column -t -s ';'
+    branch=$(printf '%s\n' "$line" | sed 's/^[* ]*//')
+
+    aheadBehind=$(git rev-list --left-right --count "origin/main...$branch")
+
+    set -- $aheadBehind
+    behind=$1
+    ahead=$2
+
+    printf '%s;%s;|;%s\n' "$branch" "$ahead" "$behind"
+done | column -t -s ';'
